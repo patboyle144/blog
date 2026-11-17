@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% assign trip_posts = site.posts | where: "trip", page.slug | reverse %}
+{% assign first = trip_posts | first %}{% assign last = trip_posts | last %}
+<div class="trip-head">
+  <p class="meta">{{ first.date | date: '%B %-d, %Y' }}{% if trip_posts.size > 1 %} – {{ last.date | date: '%B %-d, %Y' }}{% endif %} · {{ trip_posts | size }} post{% if trip_posts.size != 1 %}s{% endif %}</p>
+  <h1>{{ page.title | escape }}</h1>
+  {% if content != "" %}<div class="body">{{ content }}</div>{% endif %}
+</div>
+<div class="cards">
+  {% for post in trip_posts %}{% include card.html post=post %}{% endfor %}
+</div>

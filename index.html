@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<p class="intro">{{ site.posts | size }} posts</p>
+{% assign months = site.posts | group_by_exp: "p", "p.date | date: '%B %Y'" %}
+{% for month in months %}
+<section>
+  <h3 class="month">{{ month.name }}</h3>
+  <div class="cards">
+    {% for post in month.items %}{% include card.html post=post %}{% endfor %}
+  </div>
+</section>
+{% endfor %}

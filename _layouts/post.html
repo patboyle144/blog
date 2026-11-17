@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% if page.trip %}
+  {% assign trip = site.trips | where: "slug", page.trip | first %}
+  {% assign trip_posts = site.posts | where: "trip", page.trip | reverse %}
+  {% for p in trip_posts %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+  {% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
+  {% if idx > 0 %}{% assign older = trip_posts[prev_i] %}{% else %}{% assign older = nil %}{% endif %}
+  {% assign newer = trip_posts[next_i] %}
+{% else %}
+  {% assign older = page.previous %}{% assign newer = page.next %}
+{% endif %}
+<article>
+  {% assign n_photos = page.photos | where_exp: "p", "p.video != true" | size %}
+  {% assign n_videos = page.photos | where: "video", true | size %}
+  {% if trip %}<p class="trip-link"><a href="{{ trip.url | relative_url }}">{{ trip.title | escape }}</a>{% if trip_posts.size > 1 %} · part {{ idx | plus: 1 }} of {{ trip_posts | size }}{% endif %}</p>{% endif %}
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    {% if n_photos > 0 %}· {{ n_photos }} photo{% if n_photos != 1 %}s{% endif %}{% endif %}
+    {% if n_videos > 0 %}· {{ n_videos }} video{% if n_videos != 1 %}s{% endif %}{% endif %}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="body">{{ content }}</div>
+  {% if page.photos %}
+  <div class="gallery">
+    {% for p in page.photos %}
+    <figure{% if forloop.first %} class="lead"{% endif %}>
+      {% if p.video %}
+        <video src="{{ p.src | relative_url }}" controls preload="metadata" playsinline></video>
+      {% else %}
+        <a href="{{ p.src | relative_url }}" class="lb" data-caption="{{ p.caption | escape }}"><img src="{{ p.src | relative_url }}" alt="{{ p.caption | escape }}" loading="lazy"></a>
+      {% endif %}
+      {% if p.caption %}<figcaption>{{ p.caption | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>
+<nav class="pager">
+  {% if older %}<a class="older" href="{{ older.url | relative_url }}">← {{ older.title | escape }}</a>{% else %}<span></span>{% endif %}
+  {% if newer %}<a class="newer" href="{{ newer.url | relative_url }}">{{ newer.title | escape }} →</a>{% endif %}
+</nav>

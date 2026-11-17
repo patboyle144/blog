@@ -1,0 +1,24 @@
+# Site settings. Edit freely: fb_to_jekyll.py never overwrites this file.
+title: "Pat Boyle"
+description: "Rides, trains, ferries and windsurf camps"
+author: "Pat Boyle"
+
+# For a GitHub Pages *project* site (https://USER.github.io/REPO/) set baseurl to "/REPO".
+# For a user site (https://USER.github.io/) or a custom domain, leave it "".
+url: "https://patboyle144.github.io"
+baseurl: "/blog"
+
+permalink: /:year/:month/:title/
+markdown: kramdown
+timezone: America/Chicago
+exclude: [Gemfile, Gemfile.lock, README.md, vendor]
+
+# Trips: one file per trip in _trips/ (its file name is the trip's id).
+# Put a post in a trip by adding  trip: <id>  to the post's front matter.
+collections:
+  trips:
+    output: true
+    permalink: /trips/:name/
+defaults:
+  - scope: { type: trips }
+    values: { layout: trip }

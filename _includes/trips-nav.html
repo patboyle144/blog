@@ -1,0 +1,23 @@
+{%- comment -%} Trips, most recently active first. site.posts is newest first, so a trip's first match is its latest post. {%- endcomment -%}
+{%- assign keys = "" | split: "" -%}
+{%- for t in site.trips -%}
+  {%- assign latest = site.posts | where: "trip", t.slug | first -%}
+  {%- if latest -%}{%- assign k = latest.date | date: "%Y%m%d%H%M" | append: "|" | append: t.slug -%}{%- assign keys = keys | push: k -%}{%- endif -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+{%- assign current = page.trip | default: page.slug -%}
+<nav class="trips" aria-label="Trips">
+  <h2>Trips</h2>
+  <ul>
+    {%- for k in keys -%}
+    {%- assign slug = k | split: "|" | last -%}
+    {%- assign t = site.trips | where: "slug", slug | first -%}
+    {%- assign tp = site.posts | where: "trip", slug -%}
+    {%- assign first = tp | last -%}
+    <li><a href="{{ t.url | relative_url }}"{% if current == slug %} aria-current="page"{% endif %}>
+      <span class="name">{{ t.title | escape }}</span>
+      <span class="when">{{ first.date | date: "%b %Y" }} · {{ tp | size }} post{% if tp.size != 1 %}s{% endif %}</span></a></li>
+    {%- endfor -%}
+  </ul>
+  <a class="all" href="{{ '/' | relative_url }}">All posts ({{ site.posts | size }})</a>
+</nav>
