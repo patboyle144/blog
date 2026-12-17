@@ -15,10 +15,16 @@ exclude: [Gemfile, Gemfile.lock, README.md, vendor]
 
 # Trips: one file per trip in _trips/ (its file name is the trip's id).
 # Put a post in a trip by adding  trip: <id>  to the post's front matter.
+# Routes I designed: one file per route in _routes/. Posts about a route get  route: <id>
 collections:
   trips:
     output: true
     permalink: /trips/:name/
+  routes:
+    output: true
+    permalink: /routes/:name/
 defaults:
   - scope: { type: trips }
     values: { layout: trip }
+  - scope: { type: routes }
+    values: { layout: route }

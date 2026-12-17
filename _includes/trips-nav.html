@@ -19,5 +19,16 @@
       <span class="when">{{ first.date | date: "%b %Y" }} · {{ tp | size }} post{% if tp.size != 1 %}s{% endif %}</span></a></li>
     {%- endfor -%}
   </ul>
+  {%- if site.routes.size > 0 %}
+  {%- assign current_route = page.route | default: page.slug %}
+  <h2 class="group">Routes I designed</h2>
+  <ul>
+    {%- for r in site.routes %}
+    <li><a href="{{ r.url | relative_url }}"{% if current_route == r.slug %} aria-current="page"{% endif %}>
+      <span class="name">{{ r.title | escape }}</span>
+      <span class="when">{{ r.when }} · route</span></a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
   <a class="all" href="{{ '/' | relative_url }}">All posts ({{ site.posts | size }})</a>
 </nav>
