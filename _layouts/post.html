@@ -8,18 +8,12 @@ layout: default
   {% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
   {% if idx > 0 %}{% assign older = trip_posts[prev_i] %}{% else %}{% assign older = nil %}{% endif %}
   {% assign newer = trip_posts[next_i] %}
-{% elsif page.route %}
-  {% assign route_posts = site.posts | where: "route", page.route | reverse %}
-  {% for p in route_posts %}{% if p.url == page.url %}{% assign ridx = forloop.index0 %}{% endif %}{% endfor %}
-  {% assign prev_i = ridx | minus: 1 %}{% assign next_i = ridx | plus: 1 %}
-  {% if ridx > 0 %}{% assign older = route_posts[prev_i] %}{% else %}{% assign older = nil %}{% endif %}
-  {% assign newer = route_posts[next_i] %}{% else %}
+{% else %}
   {% assign older = page.previous %}{% assign newer = page.next %}
 {% endif %}
 <article>
   {% assign n_photos = page.photos | where_exp: "p", "p.video != true" | size %}
   {% assign n_videos = page.photos | where: "video", true | size %}
-  {% if page.route %}{% assign route = site.routes | where: "slug", page.route | first %}{% if route %}<p class="trip-link"><a href="{{ route.url | relative_url }}">{{ route.title | escape }}</a> · route notes</p>{% endif %}{% endif %}
   {% if trip %}<p class="trip-link"><a href="{{ trip.url | relative_url }}">{{ trip.title | escape }}</a>{% if trip_posts.size > 1 %} · part {{ idx | plus: 1 }} of {{ trip_posts | size }}{% endif %}</p>{% endif %}
   <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
     {% if n_photos > 0 %}· {{ n_photos }} photo{% if n_photos != 1 %}s{% endif %}{% endif %}
