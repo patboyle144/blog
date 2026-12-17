@@ -3,6 +3,6 @@
   <div class="card-text">
     <p class="meta">{{ include.post.date | date: '%B %-d, %Y' }}</p>
     <h2>{{ include.post.title | escape }}</h2>
-    <p>{{ include.post.content | strip_html | normalize_whitespace | truncatewords: 32 }}</p>
+    <p>{{ include.post.description | default: include.post.content | strip_html | normalize_whitespace | truncatewords: 32 }}</p>
   </div>
 </a>
