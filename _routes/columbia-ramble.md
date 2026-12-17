@@ -2,6 +2,7 @@
 title: "Columbia Ramble"
 summary: "620 miles along the Columbia River through Eastern Washington, from the Canadian border to The Dalles."
 when: "2022"
+featured: true
 image: "/assets/images/routes/columbia-ramble/img_0417.jpg"
 source: "https://columbiaramble.wordpress.com"
 ---

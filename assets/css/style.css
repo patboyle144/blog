@@ -56,6 +56,14 @@ footer.site { color: var(--muted); font-size: 14px; padding-top: 32px; padding-b
 .source { color: var(--muted); font-size: 14px; margin-top: 40px; }
 
 /* home */
+.feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); margin-top: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.feature:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.feature img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.feature div { padding: 28px 30px; align-self: center; }
+.feature h2 { font: 600 clamp(26px, 3.4vw, 34px)/1.15 var(--serif); margin: 4px 0 12px; }
+.feature div p:not(.meta) { color: var(--muted); margin: 0 0 16px; line-height: 1.55; }
+.feature span { color: var(--accent); font-weight: 500; font-size: 15px; }
+@media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature img { min-height: 0; aspect-ratio: 16 / 9; } .feature div { padding: 20px 20px 24px; } }
 .intro { color: var(--muted); margin: 28px 0 0; }
 .month { font: 600 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 40px 0 16px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }

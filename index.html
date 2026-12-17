@@ -1,6 +1,18 @@
 ---
 layout: default
 ---
+{% assign featured = site.routes | where: "featured", true %}
+{% for r in featured %}
+<a class="feature" href="{{ r.url | relative_url }}">
+  <img src="{{ r.image | relative_url }}" alt="" loading="eager">
+  <div>
+    <p class="meta">Bikepacking route I designed · {{ r.when }}</p>
+    <h2>{{ r.title | escape }}</h2>
+    <p>{{ r.summary | escape }} Route guide, maps, GPX and photos.</p>
+    <span>See the route →</span>
+  </div>
+</a>
+{% endfor %}
 <p class="intro">{{ site.posts | size }} posts</p>
 {% assign months = site.posts | group_by_exp: "p", "p.date | date: '%B %Y'" %}
 {% for month in months %}
