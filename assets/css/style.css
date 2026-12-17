@@ -51,6 +51,8 @@ footer.site { color: var(--muted); font-size: 14px; padding-top: 32px; padding-b
 .route .notes > h2 { font: 600 28px/1.2 var(--serif); margin: 0 0 20px; }
 .map { position: relative; aspect-ratio: 4 / 3; max-width: 680px; margin: 8px 0 24px; border-radius: 10px; overflow: hidden; background: var(--line); }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.callout { max-width: 680px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px 20px; margin: 0 0 28px; font-size: 16px; line-height: 1.55; }
+.body .callout p { margin: 0; }
 .source { color: var(--muted); font-size: 14px; margin-top: 40px; }
 
 /* home */

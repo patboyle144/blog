@@ -6,6 +6,10 @@ image: "/assets/images/routes/columbia-ramble/img_0417.jpg"
 source: "https://columbiaramble.wordpress.com"
 ---
 
+<div class="callout" markdown="1">
+**Also on Bikepacking Roots.** In July 2024 [Bikepacking Roots](https://bikepackingroots.org/) added the Columbia Ramble to their community routes, with a Ride With GPS map, logistics, surface details and a land acknowledgement. [See the route on Bikepacking Roots →](https://bikepackingroots.org/project/columbia-ramble-bikepacking-route/)
+</div>
+
 From the Canadian border to The Dalles, follow the path of the Columbia through Washington State over terrain ranging from the pine and fir forests along Lake Roosevelt to sagebrush steppe, coulees, farmland, and cliffy sections of the eastern Columbia gorge.
 
 The goal of the route is to reveal the natural and human history of the Columbia River. It passes several dams, including the Grand Coulee which creates the giant Lake Roosevelt that the route follows for the first 80 miles. Due to access challenges on private land, the route can’t follow the river precisely, so it explores paths through nearby features and terrain. While doing this ride, you can experience some excellent taco establishments most days south of Grand Coulee.
@@ -18,7 +22,7 @@ The route attempts to stick to dirt roads where possible. Think of the route as 
 
 ## Maps and downloads
 
-- [Bikepacking Roots route page](https://bikepackingroots.org/project/columbia-ramble-bikepacking-route/) (published July 2024)
+- [Bikepacking Roots route page](https://bikepackingroots.org/project/columbia-ramble-bikepacking-route/), with their Ride With GPS map
 - [Caltopo map](https://caltopo.com/m/N8V0B)
 - [Ride With GPS map](https://ridewithgps.com/routes/39952258)
 - [Google Drive folder](https://drive.google.com/drive/folders/16S0YcBK4ddrhOtOcawqI8PKd-3VtJLLf?usp=sharing) with the GPX file and route description
